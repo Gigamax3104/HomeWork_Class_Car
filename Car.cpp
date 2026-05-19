@@ -1,19 +1,14 @@
 #include	"Car.h"
-
-Car::Car(const char* name,int number, const Vector2& position, const Vector3& size, double fuel, double tankCapacity) :
-	name(name),number(number), pos(position), size(size), fuel(fuel), tankCapacity(tankCapacity), r_fuel(tankCapacity) {
-}
+#include	<iostream>
+using namespace std;
 
 void Car::Move() {
-	if (r_fuel > 0) {
-		pos.AddPosition(Vector2(fuel, 0));
+	cout << "Car " << data.GetName() << " is moved." << endl
+		 << endl;
 
-		r_fuel--;
+	if (data.GetRemainingFuel() > 0) {
+		data.GetPosition()->AddPosition(Vector2(data.GetFuel(), 0));
+
+		data.ReduceFuel();
 	}
-}
-
-void Car::Refuel(double value) {
-	r_fuel += value;
-
-	if (r_fuel >= tankCapacity) r_fuel = tankCapacity;
 }

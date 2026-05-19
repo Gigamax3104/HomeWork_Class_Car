@@ -2,7 +2,7 @@
 #ifndef VECTOR2_H_
 #define VECTOR2_H_
 
-class Vector2 {
+struct Vector2 {
 public:
 	Vector2();
 	Vector2(double x, double y);
